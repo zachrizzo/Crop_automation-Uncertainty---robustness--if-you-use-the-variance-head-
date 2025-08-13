@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+dist/
+build/
+*.parquet
+*.arrow
+*.ipynb_checkpoints
+/.idea/
+/.vscode/
+
+

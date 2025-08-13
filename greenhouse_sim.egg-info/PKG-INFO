@@ -1,0 +1,48 @@
+Metadata-Version: 2.4
+Name: greenhouse-sim
+Version: 0.1.0
+Summary: Hyper-realistic multi-crop greenhouse simulator for AI control (world models, RL, MPC)
+Author-email: Crop Automation <noreply@example.com>
+License: MIT
+Keywords: greenhouse,simulation,RL,MPC,gymnasium,numpy,parquet
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.23
+Requires-Dist: pandas>=2.0
+Requires-Dist: pyarrow>=15
+Requires-Dist: gymnasium>=0.29
+Requires-Dist: PyYAML>=6.0
+Requires-Dist: typing-extensions>=4.8
+Requires-Dist: torch>=2.2; platform_system == "Darwin"
+Requires-Dist: tqdm>=4.66
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.0; extra == "dev"
+
+## Greenhouse Simulator
+
+Hyper-realistic, multi-crop greenhouse simulator for AI control research (world models, RL, MPC). Provides Gymnasium environments, vectorized rollout generation, Parquet logging, stochastic sensors, actuators, and economic modeling.
+
+### Install
+
+```bash
+pip install -e .[dev]
+```
+
+### Quick start
+
+```python
+from greenhouse_sim.core.env import GreenhouseEnv
+
+env = GreenhouseEnv.from_yaml("configs/cannabis.yaml")
+obs, info = env.reset(seed=42)
+for _ in range(24):
+    action = env.action_space.sample()
+    obs, reward, terminated, truncated, info = env.step(action)
+    if terminated or truncated:
+        break
+```
+
+See `examples/` for end-to-end scripts, and `tests/` for basic unit tests.
+
+

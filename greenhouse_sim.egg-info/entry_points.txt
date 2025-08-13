@@ -1,0 +1,6 @@
+[console_scripts]
+ghsim-eval = greenhouse_sim.pipelines.evaluate_policy:__main__
+ghsim-make-data = greenhouse_sim.pipelines.data:make_world_model_dataset
+ghsim-plan-bc = greenhouse_sim.pipelines.plan_and_bc:__main__
+ghsim-ppo = greenhouse_sim.pipelines.ppo_finetune:__main__
+ghsim-train-world = greenhouse_sim.pipelines.train_world_model:__main__

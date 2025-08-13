@@ -1,0 +1,12 @@
+profile: tomato
+dt_hours: 1.0
+economic_reward: true
+obs_keys:
+  - temp_air_C
+  - rh_pct
+  - vpd_kpa
+  - co2_ppm
+  - ppfd
+  - vent_frac
+
+

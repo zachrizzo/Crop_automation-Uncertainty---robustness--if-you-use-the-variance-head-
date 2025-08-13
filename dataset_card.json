@@ -1,0 +1,23 @@
+{
+  "name": "MDPI 2024: Experimental Data in a Greenhouse (beans)",
+  "source_url": "https://www.mdpi.com/2306-5729/9/9/105",
+  "prepared_with": "prep_greenhouse_dataset.py",
+  "schema": {
+    "timestamp": "ISO8601",
+    "outside_temp_C": "float (\u00b0C)",
+    "outside_rh_pct": "float (%)",
+    "solar_irradiance_W_m2": "float (W/m\u00b2)",
+    "inside_temp_C": "float (\u00b0C)",
+    "inside_rh_pct": "float (%)",
+    "inside_co2_ppm": "float (ppm)",
+    "action_*": "optional actuator features; units vary"
+  },
+  "cadence": "Typically 1-min to 5-min",
+  "timezone": "Europe/Amsterdam",
+  "license_and_citation": "CC BY 4.0",
+  "notes": [
+    "Solar uses outside global radiation when present; otherwise PPFD->W/m\u00b2 conversion (approx).",
+    "Actuator columns included when detected (vent %, CO2 injection on).",
+    "Time-based split preserves chronological order."
+  ]
+}
